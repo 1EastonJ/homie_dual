@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+*.swo
+
+logs/
+outputs/
+*.pt
+*.onnx
+*.pth
+
+.vscode/.python.env
+
+# Isaac/Omniverse caches
+.omniverse/
+.kit/
+assets/robots/g1_inspire/.urdf_autogen/

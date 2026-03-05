@@ -1,0 +1,6 @@
+# Lock file placeholder for the isolated Isaac Lab 2.1 environment.
+#
+# Generate in the Isaac Lab 2.1 virtual environment:
+#   pip freeze > requirements.lock.txt
+#
+# Keep this file committed per experiment baseline.

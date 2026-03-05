@@ -884,9 +884,16 @@ class LeggedRobot(BaseTask):
         if self.cfg.domain_rand.randomize_body_displacement:
             self.body_displacement = torch_rand_float(self.cfg.domain_rand.body_displacement_range[0], self.cfg.domain_rand.body_displacement_range[1], (self.num_envs, 3), device=self.device)
         
+        def _find_body_index(candidates):
+            for body_name in candidates:
+                if body_name in self.body_names:
+                    return self.body_names.index(body_name)
+            raise ValueError(f"None of body name candidates found in asset: {candidates}")
+
         self.torso_body_index = self.body_names.index("torso_link")
-        self.left_hand_index = self.body_names.index("left_hand_palm_link")
-        self.right_hand_index = self.body_names.index("right_hand_palm_link")    
+        # Support both legacy g1 hand naming and inspire-hand naming.
+        self.left_hand_index = _find_body_index(["left_hand_palm_link", "L_hand_base_link"])
+        self.right_hand_index = _find_body_index(["right_hand_palm_link", "R_hand_base_link"])
         for i in range(self.num_envs):
             # create env instance
             env_handle = self.gym.create_env(self.sim, env_lower, env_upper, int(np.sqrt(self.num_envs)))
